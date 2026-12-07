@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/Portfolio/static/css/main.371cdd0a.css",
-    "main.js": "/Portfolio/static/js/main.c5b1fb91.js",
+    "main.js": "/Portfolio/static/js/main.9ef59c9e.js",
     "static/js/739.28312fb5.chunk.js": "/Portfolio/static/js/739.28312fb5.chunk.js",
     "static/js/634.70f44fcd.chunk.js": "/Portfolio/static/js/634.70f44fcd.chunk.js",
     "static/js/453.d931efa5.chunk.js": "/Portfolio/static/js/453.d931efa5.chunk.js",
@@ -32,13 +32,13 @@
     "static/media/borel-portrait.jpg": "/Portfolio/static/media/borel-portrait.27bb3ef4cfe76d711d3e.jpg",
     "index.html": "/Portfolio/index.html",
     "main.371cdd0a.css.map": "/Portfolio/static/css/main.371cdd0a.css.map",
-    "main.c5b1fb91.js.map": "/Portfolio/static/js/main.c5b1fb91.js.map",
+    "main.9ef59c9e.js.map": "/Portfolio/static/js/main.9ef59c9e.js.map",
     "739.28312fb5.chunk.js.map": "/Portfolio/static/js/739.28312fb5.chunk.js.map",
     "634.70f44fcd.chunk.js.map": "/Portfolio/static/js/634.70f44fcd.chunk.js.map",
     "453.d931efa5.chunk.js.map": "/Portfolio/static/js/453.d931efa5.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.371cdd0a.css",
-    "static/js/main.c5b1fb91.js"
+    "static/js/main.9ef59c9e.js"
   ]
 }
