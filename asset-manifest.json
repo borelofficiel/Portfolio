@@ -1,27 +1,44 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.d36baa8b.css",
-    "main.js": "/Portfolio/static/js/main.fdc640d2.js",
-    "static/js/453.d3ca1af3.chunk.js": "/Portfolio/static/js/453.d3ca1af3.chunk.js",
-    "static/media/Photodeprofil.png": "/Portfolio/static/media/Photodeprofil.b9ec3e7398f629e00e75.png",
+    "main.css": "/Portfolio/static/css/main.371cdd0a.css",
+    "main.js": "/Portfolio/static/js/main.c5b1fb91.js",
+    "static/js/739.28312fb5.chunk.js": "/Portfolio/static/js/739.28312fb5.chunk.js",
+    "static/js/634.70f44fcd.chunk.js": "/Portfolio/static/js/634.70f44fcd.chunk.js",
+    "static/js/453.d931efa5.chunk.js": "/Portfolio/static/js/453.d931efa5.chunk.js",
     "static/media/MAZOPAGNE1.png": "/Portfolio/static/media/MAZOPAGNE1.b64817d2134e5cc10eaa.png",
     "static/media/MAZOPAGNE3.png": "/Portfolio/static/media/MAZOPAGNE3.9bbe91539e331b10c635.png",
+    "static/media/AWARD3.png": "/Portfolio/static/media/AWARD3.748011239cd94eeb8518.png",
     "static/media/MAZOPAGNE2.png": "/Portfolio/static/media/MAZOPAGNE2.2891107435d6d70a6fc8.png",
+    "static/media/AWARD1.png": "/Portfolio/static/media/AWARD1.ec6909b1d2b2aa8d7e38.png",
     "static/media/MAZOPAGNE4.png": "/Portfolio/static/media/MAZOPAGNE4.3335b40a8740b6355516.png",
+    "static/media/DENTALMAP4.jpg": "/Portfolio/static/media/DENTALMAP4.537484368ba7bab26a8d.jpg",
+    "static/media/DENTALMAP2.jpg": "/Portfolio/static/media/DENTALMAP2.07bad9868c5b08fc44ea.jpg",
+    "static/media/AWARD5.png": "/Portfolio/static/media/AWARD5.f9d9c3eecf92ca3f6ead.png",
+    "static/media/DENTALMAP3.jpg": "/Portfolio/static/media/DENTALMAP3.9a51b9f5ed3d23d7c7a1.jpg",
+    "static/media/DENTALMAP1.jpg": "/Portfolio/static/media/DENTALMAP1.0fd2079448cf86173f5a.jpg",
+    "static/media/AWARD2.png": "/Portfolio/static/media/AWARD2.9ebf30d38ad50799503b.png",
+    "static/media/AWARD4.png": "/Portfolio/static/media/AWARD4.c6e6fb0ec67459132c25.png",
+    "static/media/DENTALMAP7.jpg": "/Portfolio/static/media/DENTALMAP7.a8015914505986401865.jpg",
+    "static/media/DENTALMAP6.jpg": "/Portfolio/static/media/DENTALMAP6.f10a2aaa0869ebbe8313.jpg",
+    "static/media/DENTALMAP5.jpg": "/Portfolio/static/media/DENTALMAP5.780bf91617647bdce365.jpg",
     "static/media/MAZOPAGNE5.png": "/Portfolio/static/media/MAZOPAGNE5.fe88ec46d79f182a56da.png",
+    "static/media/borel-veste.jpg": "/Portfolio/static/media/borel-veste.be1d9f71e4a29be8f153.jpg",
     "static/media/ALLODOC2.jpg": "/Portfolio/static/media/ALLODOC2.791f6f52d9b59c85020f.jpg",
     "static/media/ALLODOC6.jpg": "/Portfolio/static/media/ALLODOC6.f00d4196559ea52a449e.jpg",
     "static/media/ALLODOC1.jpg": "/Portfolio/static/media/ALLODOC1.e69e1ba3f01c5a135c37.jpg",
     "static/media/ALLODOC4.jpg": "/Portfolio/static/media/ALLODOC4.1164c66c8c9c1ee265a8.jpg",
     "static/media/ALLODOC5.jpg": "/Portfolio/static/media/ALLODOC5.c0f9f68a6d2e88c8d676.jpg",
     "static/media/ALLODOC3.jpg": "/Portfolio/static/media/ALLODOC3.335bb1f78bd455655032.jpg",
+    "static/media/borel-portrait.jpg": "/Portfolio/static/media/borel-portrait.27bb3ef4cfe76d711d3e.jpg",
     "index.html": "/Portfolio/index.html",
-    "main.d36baa8b.css.map": "/Portfolio/static/css/main.d36baa8b.css.map",
-    "main.fdc640d2.js.map": "/Portfolio/static/js/main.fdc640d2.js.map",
-    "453.d3ca1af3.chunk.js.map": "/Portfolio/static/js/453.d3ca1af3.chunk.js.map"
+    "main.371cdd0a.css.map": "/Portfolio/static/css/main.371cdd0a.css.map",
+    "main.c5b1fb91.js.map": "/Portfolio/static/js/main.c5b1fb91.js.map",
+    "739.28312fb5.chunk.js.map": "/Portfolio/static/js/739.28312fb5.chunk.js.map",
+    "634.70f44fcd.chunk.js.map": "/Portfolio/static/js/634.70f44fcd.chunk.js.map",
+    "453.d931efa5.chunk.js.map": "/Portfolio/static/js/453.d931efa5.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d36baa8b.css",
-    "static/js/main.fdc640d2.js"
+    "static/css/main.371cdd0a.css",
+    "static/js/main.c5b1fb91.js"
   ]
 }
