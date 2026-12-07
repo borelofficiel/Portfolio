@@ -1,0 +1,280 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 7vw, 112px);
+  align-items: start;
+}
+
+.contact-layout h1 .line-mask:last-of-type .line {
+  color: var(--royal);
+}
+
+.contact-lead {
+  margin-top: 28px;
+}
+
+.contact-status {
+  margin-top: 24px;
+}
+
+.channels {
+  margin-top: 36px;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.channel-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--royal-tint);
+  color: var(--royal);
+  font-size: 1.2rem;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.channel-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.channel-value {
+  display: block;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.channel:hover .channel-icon {
+    background: var(--royal);
+    color: var(--on-royal);
+  }
+  a.channel:hover .channel-value {
+    color: var(--royal);
+  }
+}
+
+.contact-copy {
+  margin-top: 24px;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* Formulaire */
+.contact-form {
+  display: grid;
+  gap: 20px;
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+/* Choix rapides du motif de contact */
+.intents {
+  border: none;
+  display: grid;
+  gap: 10px;
+}
+
+.intents legend {
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.intents-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intent {
+  position: relative;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  font-weight: 500;
+  color: var(--ink-soft);
+  isolation: isolate;
+  transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.intent:active {
+  transform: scale(0.97);
+}
+
+.intent:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.intent-pill {
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--royal);
+}
+
+.intent.is-active {
+  color: var(--on-royal);
+  border-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intent:not(.is-active):not(:disabled):hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-field);
+  padding: 13px 15px;
+  min-height: 50px;
+  resize: vertical;
+  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--muted);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--royal);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--royal) 22%, transparent);
+}
+
+.field input:disabled,
+.field textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-color: oklch(58% 0.19 25);
+}
+
+.field-error,
+.form-msg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.field-error {
+  color: oklch(52% 0.19 25);
+}
+
+[data-theme='dark'] .field-error {
+  color: oklch(75% 0.14 25);
+}
+
+.contact-submit {
+  justify-self: start;
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.form-msg {
+  padding: 14px 16px;
+  border-radius: var(--radius-field);
+}
+
+.form-msg.is-success {
+  background: color-mix(in oklch, oklch(68% 0.17 150) 16%, transparent);
+}
+
+.form-msg.is-error {
+  background: color-mix(in oklch, oklch(58% 0.19 25) 14%, transparent);
+}
+
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Accès rapides : WhatsApp et copie de l'email */
+.contact-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.contact-quick .contact-copy {
+  margin-top: 0;
+}
+
+/* Vert WhatsApp foncé pour garder un contraste suffisant avec le texte blanc */
+.btn-whatsapp {
+  background: oklch(52% 0.13 155);
+  color: oklch(99% 0.005 155);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-whatsapp:hover {
+    background: oklch(47% 0.13 155);
+  }
+}
+
+.form-msg a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

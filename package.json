@@ -4,14 +4,17 @@
   "private": true,
   "homepage": "https://borelofficiel.github.io/Portfolio",
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
     "emailjs-com": "^3.2.0",
+    "motion": "^15.0.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-icons": "^4.10.1",
+    "react-router-dom": "^7.18.7",
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
@@ -43,5 +46,11 @@
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
+      "^motion/react$": "<rootDir>/node_modules/motion/dist/cjs/react.js"
+    }
   }
 }

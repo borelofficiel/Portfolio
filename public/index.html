@@ -1,38 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
-    <!-- Définition de l'encodage des caractères du document -->
     <meta charset="utf-8" />
-
-    <!-- Favicon du site (logo qui apparaît dans l’onglet du navigateur) -->
     <link rel="icon" href="%PUBLIC_URL%/LOGOBOREL.png" />
-
-    <!-- Permet de rendre le site responsive sur tous les écrans -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <!-- Couleur de thème pour certains navigateurs et appareils -->
-    <meta name="theme-color" content="#000000" />
-
-    <!-- Description du site pour les moteurs de recherche et le partage -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f4f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1330" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Portfolio de Borel Tiefoue, développeur front-end et designer UI à Abidjan. Sites web, interfaces et visuels."
     />
-
-    <!-- Icône pour les appareils Apple (iPhone, iPad) -->
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/LOGOBOREL.png" />
-
-    <!-- Fichier manifest pour les Progressive Web Apps (PWA) -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <!-- Titre du site (affiché dans l’onglet du navigateur) -->
-    <title>Borel Tiefoue - Portfolio</title>
+    <!-- Polices : Clash Display (titres) + Satoshi (texte), via Fontshare -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap"
+    />
+
+    <!-- Thème appliqué avant l'affichage : choix mémorisé, sinon réglage de l'appareil -->
+    <script>
+      try {
+        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+
+    <title>Borel Tiefoue, développeur front-end et designer UI</title>
   </head>
   <body>
-    <!-- Message affiché si JavaScript est désactivé dans le navigateur -->
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-
-    <!-- Div racine où React va injecter l'application -->
+    <noscript>Activez JavaScript pour afficher ce portfolio.</noscript>
     <div id="root"></div>
   </body>
 </html>

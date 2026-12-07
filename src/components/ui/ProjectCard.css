@@ -1,0 +1,153 @@
+.pcard {
+  display: grid;
+  gap: 20px;
+}
+
+/* Fond teinté : la fenêtre y est centrée avec une marge égale tout autour */
+.pcard-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4.2%, 44px);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 100% at 50% 0%, color-mix(in oklch, var(--royal) 24%, transparent), transparent 70%),
+    var(--royal-tint);
+  overflow: hidden;
+}
+
+/* Cadre de navigateur autour de la vraie capture */
+.pcard-window {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px oklch(20% 0.06 268 / 0.12),
+    0 28px 50px -24px oklch(20% 0.06 268 / 0.5);
+  transition: transform 600ms var(--ease-out), box-shadow 600ms var(--ease-out);
+}
+
+.pcard-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 30px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.pcard-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.pcard-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.pcard-url {
+  flex: 1;
+  max-width: 260px;
+  margin: 0 auto;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunk);
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Les captures font environ 2,1:1 : on garde ce format pour ne rien couper */
+.pcard-shot {
+  position: relative;
+  aspect-ratio: 21 / 10;
+  background: var(--bg-sunk);
+}
+
+.pcard-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: opacity 500ms var(--ease-out), transform 900ms var(--ease-out);
+}
+
+.pcard-shot-alt {
+  opacity: 0;
+}
+
+.pcard-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pcard-meta {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--royal);
+}
+
+.pcard-title {
+  margin-top: 4px;
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  letter-spacing: -0.02em;
+}
+
+.pcard-lg .pcard-title {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.pcard-summary {
+  margin-top: 6px;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.pcard-go {
+  flex-shrink: 0;
+  margin-top: 6px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out),
+    border-color 250ms var(--ease-out), transform 350ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover .pcard-window {
+    transform: translateY(-8px) scale(1.015);
+    box-shadow:
+      0 1px 2px oklch(20% 0.06 268 / 0.12),
+      0 40px 70px -28px oklch(20% 0.06 268 / 0.6);
+  }
+  .pcard:hover .pcard-shot-alt {
+    opacity: 1;
+  }
+  .pcard:hover .pcard-go {
+    background: var(--royal);
+    border-color: var(--royal);
+    color: var(--on-royal);
+    transform: rotate(45deg);
+  }
+}
+
+.pcard:focus-visible {
+  outline-offset: 6px;
+  border-radius: var(--radius);
+}

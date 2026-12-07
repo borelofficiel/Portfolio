@@ -1,13 +1,153 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ============================================================
+   Système visuel : « bleu roi »
+   - un seul accent : le bleu roi (--royal), sur tout le site
+   - deux thèmes : clair (papier froid) et sombre (encre marine)
+   - arrondis : images et blocs 14px, boutons et filtres en pilule, champs 10px
+   ============================================================ */
+
+:root {
+  --font-display: 'Clash Display', 'Satoshi', system-ui, sans-serif;
+  --font-body: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius: 14px;
+  --radius-field: 10px;
+  --radius-pill: 999px;
+
+  --page-x: clamp(20px, 5vw, 56px);
+  --max: 1240px;
+  --header-h: 76px;
+
+  /* échelle de calques */
+  --z-header: 40;
+  --z-nav: 45;
+  --z-modal: 80;
+
+  /* bloc bleu roi du portrait : identique dans les deux thèmes */
+  --royal-block: oklch(43% 0.19 266);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: oklch(97.2% 0.007 268);
+  --bg-sunk: oklch(94.4% 0.011 268);
+  --surface: oklch(99.2% 0.004 268);
+  --ink: oklch(23% 0.065 268);
+  --ink-soft: oklch(38% 0.045 268);
+  --muted: oklch(48% 0.035 268);
+  --line: oklch(88.5% 0.016 268);
+  --royal: oklch(46% 0.2 266);
+  --royal-hover: oklch(40% 0.2 266);
+  --on-royal: oklch(98.5% 0.008 268);
+  --royal-tint: oklch(93% 0.035 266);
+  --shadow: 0 1px 2px oklch(23% 0.065 268 / 0.06), 0 8px 24px -12px oklch(23% 0.065 268 / 0.18);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: oklch(19% 0.045 270);
+  --bg-sunk: oklch(16.5% 0.04 270);
+  --surface: oklch(23% 0.05 270);
+  --ink: oklch(95.5% 0.01 268);
+  --ink-soft: oklch(83% 0.02 268);
+  --muted: oklch(71% 0.03 268);
+  --line: oklch(31% 0.05 270);
+  --royal: oklch(68% 0.16 266);
+  --royal-hover: oklch(74% 0.14 266);
+  --on-royal: oklch(17% 0.045 270);
+  --royal-tint: oklch(28% 0.08 266);
+  --shadow: 0 1px 2px oklch(10% 0.03 270 / 0.4), 0 8px 24px -12px oklch(10% 0.03 270 / 0.6);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--royal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--royal);
+  color: var(--on-royal);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
