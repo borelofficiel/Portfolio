@@ -9,6 +9,10 @@ export const profile = {
   email: 'boreltiefoue@gmail.com',
   phone: '+225 07 01 62 05 97',
   phoneHref: 'tel:+2250701620597',
+  // Clé Web3Forms (gratuite, sur https://web3forms.com) : les messages du formulaire de contact
+  // arrivent alors directement dans ta boîte mail. Cette clé est faite pour être publique.
+  // Tant qu'elle est vide, le formulaire ouvre la messagerie du visiteur.
+  web3formsKey: '',
   whatsapp: 'https://wa.me/2250701620597?text=' + encodeURIComponent('Bonjour Borel, je vous contacte depuis votre portfolio.'),
   location: "Bingerville, Côte d'Ivoire",
   available: 'Ouvert aux opportunités et aux projets',

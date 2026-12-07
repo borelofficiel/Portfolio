@@ -8,38 +8,33 @@ import { Page, LineReveal, EASE } from '../components/ui/motion';
 import CopyEmail from '../components/ui/CopyEmail';
 import './Contact.css';
 
-// Envoi des messages : ils arrivent directement dans la boîte mail de profile.email.
-// Par défaut via FormSubmit (aucune clé). Au tout premier envoi, FormSubmit envoie un mail
-// « Activate Form » à cette adresse : il suffit de cliquer une fois sur le lien.
-// Option : avec REACT_APP_WEB3FORMS_KEY dans un fichier .env, l'envoi passe par Web3Forms.
-const WEB3FORMS_KEY = process.env.REACT_APP_WEB3FORMS_KEY;
+// Envoi des messages : avec une clé Web3Forms (profile.web3formsKey ou REACT_APP_WEB3FORMS_KEY),
+// ils arrivent directement dans la boîte mail. Sans clé, on ouvre la messagerie du visiteur.
+const WEB3FORMS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || profile.web3formsKey;
+
+function openMailApp(form) {
+  const body = `${form.message}
+
+${form.name} (${form.email})`;
+  window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
+}
 
 async function sendMessage(form) {
-  if (WEB3FORMS_KEY) {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: 'Portfolio Borel', ...form }),
-    });
-    const result = await res.json();
-    return Boolean(result.success);
-  }
-  const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+  const res = await fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
-      Nom: form.name,
-      Email: form.email,
-      Objet: form.subject,
-      Message: form.message,
-      _subject: `Portfolio : ${form.subject} (${form.name})`,
-      _replyto: form.email,
-      _template: 'table',
-      _captcha: 'false',
+      access_key: WEB3FORMS_KEY,
+      subject: `Portfolio : ${form.subject} (${form.name})`,
+      from_name: 'Portfolio Borel Tiefoue',
+      replyto: form.email,
+      name: form.name,
+      email: form.email,
+      message: form.message,
     }),
   });
   const result = await res.json();
-  return result.success === true || result.success === 'true';
+  return Boolean(result.success);
 }
 
 const channels = [
@@ -126,6 +121,11 @@ export default function Contact() {
     const firstError = Object.keys(next).find((k) => next[k]);
     if (firstError) {
       document.getElementById(firstError)?.focus();
+      return;
+    }
+
+    if (!WEB3FORMS_KEY) {
+      openMailApp(form);
       return;
     }
 
